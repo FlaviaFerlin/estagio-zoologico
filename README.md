@@ -1,75 +1,166 @@
-# Zoológico – Sistema de Gerenciamento
+# 🦁 Zoológico – Sistema de Gerenciamento  
+Aplicação completa desenvolvida para o **Desafio de Estágio**, contendo:
 
-Este projeto foi desenvolvido como parte de um **desafio de estágio**. É um sistema completo para gerenciamento de animais em zoológico, com backend em .NET e frontend em React.
-
----
-
-## 📚 Tecnologias
-
-- **Backend:** .NET 6  
-- **Banco de dados:** SQLite  
-- **Geração de PDF:** QuestPDF  
-- **Frontend:** React (CRA)  
-- **Roteamento:** React Router  
-- **Swagger:** Para documentação da API  
+- **Backend** em .NET 8  
+- **Frontend** em React  
+- **Banco de Dados** SQLite  
+- **PDF Automático** usando QuestPDF  
+- CRUD completo de **Animais** e **Cuidados**
 
 ---
 
-## 🚀 Como rodar localmente
+## 🚀 Tecnologias Utilizadas
 
-### Backend
-1. Vá para a pasta `ZooApi`  
-2. Rode `dotnet restore`  
-3. Rode `dotnet build`  
-4. Rode `dotnet run`  
-5. A API estará disponível em `http://localhost:5000` (ou na porta configurada)
+### **Backend (.NET 8 Web API)**
+- ASP.NET Core Web API  
+- Entity Framework Core  
+- SQLite  
+- QuestPDF (geração de PDF automático)  
+- CORS habilitado para o frontend  
 
-### Frontend
-1. Vá para a pasta `zoo-frontend`  
-2. Rode `npm install`  
-3. Rode `npm start`  
-4. A aplicação será aberta em `http://localhost:3000`
-
----
-
-## 📦 Rotas principais da API
-
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/api/Animais` | Lista todos os animais |
-| GET | `/api/Animais/{id}` | Retorna os dados de um animal específico |
-| POST | `/api/Animais` | Cria um novo animal |
-| PUT | `/api/Animais/{id}` | Atualiza os dados de um animal |
-| DELETE | `/api/Animais/{id}` | Exclui um animal |
-| GET | `/api/Animais/{id}/pdf` | Retorna um PDF com a ficha do animal |
+### **Frontend (React)**
+- React + JavaScript  
+- React Router  
+- Fetch API  
+- Estilização simples e responsiva  
+- Imagens automáticas de acordo com a espécie  
 
 ---
 
-## 📸 Prints da aplicação
+## 📌 Funcionalidades Principais
 
-Aqui você pode adicionar capturas das telas:
+### 🐾 **Animais**
+- Listar animais  
+- Visualizar detalhes  
+- Criar novo animal  
+- Editar animal  
+- Excluir animal  
+- Gerar PDF com ficha do animal  
+- Imagem automática baseada na espécie:
+  - Leão  
+  - Tigre  
+  - Girafa  
+  - Zebra  
 
-- Lista de animais  
-- Formulário de cadastro  
-- Página de detalhes  
-- Tela de cuidados  
-
----
-
-## 🧪 Testes
-
-Você pode usar o **Swagger** para testar a API:
-
-1. Com a API rodando, acesse `http://localhost:5000/swagger/index.html`  
-2. Faça chamadas para os endpoints /api/Animais e /api/Cuidados  
-
----
-
-## 📝 Licença
-
-Este projeto está licenciado sob a **MIT License**.
+### 🩺 **Cuidados**
+- Listar cuidados  
+- Criar cuidado  
+- Editar cuidado  
+- Excluir cuidado  
 
 ---
 
-Desenvolvido por [Flavia Ferlin](https://github.com/FlaviaFerlin).
+## 📁 Estrutura do Projeto
 
+### **Backend (/ZooApi)**  
+
+ZooApi/
+├── Controllers/
+│ ├── AnimaisController.cs
+│ └── CuidadosController.cs
+├── Data/
+│ └── ZooContext.cs
+├── Migrations/
+├── Models/
+│ ├── Animal.cs
+│ └── Cuidado.cs
+├── appsettings.json
+├── Program.cs
+├── Zoo.db
+
+### **Frontend (/zoo-frontend)**  
+
+public/
+├── images/
+│ ├── leao.webp
+│ ├── tigre.jpg
+│ ├── girafa.webp
+│ └── zebra.jpg
+
+src/
+├── pages/
+│ ├── AnimalsList.jsx
+│ ├── AnimalDetails.jsx
+│ ├── CreateAnimal.jsx
+│ ├── EditAnimal.jsx
+│ ├── CareList.jsx
+│ ├── CreateCare.jsx
+│ └── EditarCuidado.jsx
+├── components/
+│ └── Navbar.jsx
+├── App.js
+├── index.js
+└── styles.css
+
+---
+
+## 🛠 Como Rodar o Projeto
+
+### 🔵 **1. Backend (.NET 8)**
+
+```sh
+cd ZooApi
+dotnet restore
+dotnet ef database update
+dotnet run
+```
+
+➡️ O backend rodará em: **http://localhost:5000**
+
+---
+
+### 🔵 **2. Frontend (React)**
+
+```sh
+cd zoo-frontend
+npm install
+npm start
+```
+
+➡️ O frontend rodará em: **http://localhost:3000**
+
+---
+
+## 📄 Geração de PDF
+
+O sistema gera automaticamente um PDF contendo:
+
+- **Nome**
+- **Espécie**
+- **Habitat**
+- **País de Origem**
+- **Descrição**
+
+📌 **Endpoint utilizado:**
+
+```
+GET /api/Animais/{id}/pdf
+```
+
+---
+
+## 🧩 Banco de Dados
+
+- **SQLite**
+- Arquivo: **Zoo.db**
+- Gerado automaticamente via **migrations do Entity Framework**
+
+---
+
+## 📦 Requisitos Atendidos
+
+✔ CRUD completo de Animais  
+✔ CRUD completo de Cuidados  
+✔ Relacionamento Animal ↔ Cuidados  
+✔ Geração automática de PDF  
+✔ Imagens automáticas por espécie  
+✔ API organizada seguindo boas práticas  
+✔ Frontend completo e funcional  
+✔ README detalhado  
+
+---
+
+## 👩‍💻 Desenvolvido por
+
+**Flávia Ferlin**  
+*Projeto criado para o Desafio de Estágio – 2025.*
